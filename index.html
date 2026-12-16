@@ -3,130 +3,40 @@
 <head>
 <meta charset="utf-8">
 <title>Happy Birthday, Lad</title>
-<meta name="claude:search" content="A book reader for the novel Happy Birthday, Lad, a romantic comedy told in 29 chapters. Read one chapter at a time, switch between light and dark, change the text size, jump from the contents, and pick up where you left off. The cover shows a half-eaten pineapple cake under fairy lights. An online novel, ebook or web book reader.">
+<meta name="claude:search" content="A plain ebook reader for the novel Happy Birthday, Lad, in 29 chapters. Turn one page at a time by tapping, swiping or using the arrow keys, pick a chapter from a menu, change the text size, and switch between light and dark. It remembers your page. Simple black text on white, or light text on dark. An online novel, ebook or book reader.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="A novel about a boy, a wrong address and a pineapple cake.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--page:light-dark(#fff,#1f1328);--ink:light-dark(#26172e,#f0e4d4);--soft:light-dark(#6b5a73,#b9a5bd);--line:light-dark(#eadfee,#3d2a49);--cover:light-dark(#ffce2e,#2c1639);--cover-ink:light-dark(#3a1410,#ffe9b8);--red:light-dark(#c01328,#ff8188);--blue:light-dark(#0f6796,#86cdf2);--wire:light-dark(#7d6b2c,#6b4d7c);--off:light-dark(#e4d9a8,#4c3659);--on:light-dark(#f2a900,#ffd35c);--size:19px}
+:root{color-scheme:light dark;--page:light-dark(#fff,#17171a);--ink:light-dark(#1c1c1c,#d8d5d0);--soft:light-dark(#666,#a09d98);--line:light-dark(#ddd,#38383d);--size:19px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
-a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}h2:focus{outline:0}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+button,select{font:inherit;color:inherit;background:var(--page);border:0;min-height:44px;min-width:44px;padding:0 10px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+header.bar,footer{display:flex;align-items:center;gap:4px;width:100%;max-width:720px;margin:auto;padding:4px 8px}
+header.bar select{margin-right:auto;max-width:52%}
+footer{justify-content:space-between;color:var(--soft);font-size:15px}
+#book{position:relative;width:100%;max-width:720px;margin:auto;height:100%;perspective:2200px;touch-action:pan-y pinch-zoom}
+.leaf{position:absolute;inset:0;background:var(--page);overflow:hidden;padding:12px 28px}
+.flow{height:100%;column-fill:auto;font-size:var(--size);line-height:1.6;overflow-wrap:break-word}
+.turn{z-index:2;transform-origin:left center;backface-visibility:hidden;border-right:1px solid var(--line);pointer-events:none}
+article header{margin:0 0 1.6em}article h2{font-size:1.5em;line-height:1.2;margin:0}article header p{margin:0 0 .3em;color:var(--soft);text-indent:0}.min{display:none}
+article p{margin:0 0 .8em;orphans:2;widows:2}article h3{font-size:1em;margin:1.4em 0 .5em;break-after:avoid}
+article hr{border:0;margin:1.2em 0;text-align:center}article hr::before{content:"* * *";color:var(--soft)}
+.note{font-style:italic;color:var(--soft)}
+article:has(.title){height:100%}.title{height:100%;display:grid;place-content:center;text-align:center}.title h1{font-size:clamp(34px,8vw,52px);line-height:1.15;font-weight:400;margin:0}
+#store{display:none}
 </style>
 </head>
 <body>
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--page);color:var(--ink)}
-.home .bar{background:var(--cover);color:var(--cover-ink)}
-.tools{display:flex;align-items:center;gap:2px;max-width:1120px;margin:auto;padding:4px 12px}
-.tools button{min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;font-size:16px}
-.tools button:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
-.tools .gap{flex:1}
-.wire{position:relative;height:26px;max-width:1120px;margin:auto;padding:0 12px;display:flex}
-.wire svg{position:absolute;inset:0 12px;width:calc(100% - 24px);height:100%;overflow:visible}
-.wire path{fill:none;stroke:var(--wire);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.wire s{flex:1;display:grid;justify-items:center;text-decoration:none;position:relative}
-.wire s::after{content:"";width:7px;height:10px;border-radius:45% 45% 50% 50%;background:var(--off);margin-top:var(--y);transition:background .4s}
-.wire .lit::after{background:var(--on);box-shadow:light-dark(0 0 0 2px #fff3bf,0 0 12px 3px #ffc94080)}
-</style>
-<div class="bar">
- <div class="tools">
-  <button id="contents-btn" aria-haspopup="dialog">Contents</button><span class="gap"></span>
-  <button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button>
-  <button id="theme">Dark mode</button>
- </div>
- <div class="wire" aria-hidden="true"><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 2Q12.5 18 25 4T50 4T75 4T100 2"/></svg></div>
-</div>
-<main>
-<style>
-.cover{background:var(--cover);color:var(--cover-ink);padding:clamp(16px,3vw,40px) max(5vw,16px) clamp(32px,5vw,64px)}
-.cover>div{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-h1{font:700 clamp(44px,7.4vw,92px)/.98 Kalam,cursive;margin:0 0 20px;text-wrap:balance}
-.cover p{font-size:19px;max-width:34ch;margin:0 0 28px}
-.start{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:light-dark(#c01328,#ffd35c);color:light-dark(#fff,#2c1639);font-weight:600;font-size:18px;text-decoration:none}
-.start:hover{filter:brightness(1.08)}
-.cake{width:100%;height:auto;display:block}
-@media(max-width:640px){.cover>div{grid-template-columns:minmax(0,1fr)}.cake{max-width:400px;margin:auto}.cover .art{order:-1}h1{margin-bottom:12px}.cover p{margin-bottom:20px}}
-</style>
-<section id="cover">
- <div class="cover"><div>
-  <div><h1>Happy Birthday, Lad</h1><p>Her cake came to his door at eleven at night. He only meant to check it for damage.</p><a class="start" id="start" href="#chapter-1">Start reading</a></div>
-  <div class="art"><svg class="cake" viewBox="0 0 520 440" role="img" aria-label="A pineapple cake with its right half eaten. The red icing that is left says Happy Birt, Lad.">
-   <defs><clipPath id="half"><rect x="0" y="0" width="318" height="440"/></clipPath>
-   <linearGradient id="st" x1="0" x2="1"><stop stop-color="#f4f6f8"/><stop offset=".5" stop-color="#aab3bd"/><stop offset="1" stop-color="#e7ebef"/></linearGradient></defs>
-   <rect x="28" y="22" width="464" height="402" rx="10" fill="light-dark(#e8ae00,#1a0c24)"/>
-   <rect x="20" y="12" width="464" height="402" rx="10" fill="light-dark(#fffdf6,#f3e6da)"/>
-   <rect x="36" y="28" width="432" height="370" rx="4" fill="light-dark(#f3ead6,#dccbc0)"/>
-   <g clip-path="url(#half)"><circle cx="262" cy="220" r="174" fill="#d9c7a6"/><circle cx="256" cy="212" r="172" fill="#fffaf0"/><g id="shells"></g>
-    <circle cx="256" cy="212" r="136" fill="#fff"/><g id="pine"></g></g>
-   <path d="M316 51h3q11 38 3 80t4 82 2 84-4 76h-8z" fill="#f3cf72"/><path d="M316 51h4l4 14-2 18h-6zM316 355h10l-2 18h-8z" fill="#fffaf0"/><path d="M322 120q3 46 1 92t2 92" fill="none" stroke="#fffaf0" stroke-width="5"/>
-   <g fill="#c01328" font-family="Kalam,cursive" font-weight="700" text-anchor="end"><text x="302" y="200" font-size="39">Happy Birt</text><text x="302" y="258" font-size="60">Lad</text></g>
-   <g id="cherries"></g>
-   <g fill="#e9c467"><circle cx="352" cy="330" r="5"/><circle cx="372" cy="352" r="3"/><circle cx="344" cy="366" r="4"/><circle cx="390" cy="318" r="2.5"/><circle cx="361" cy="118" r="3"/></g>
-   <g transform="rotate(14 412 220)"><rect x="405" y="176" width="14" height="196" rx="7" fill="url(#st)"/><ellipse cx="412" cy="132" rx="30" ry="46" fill="url(#st)"/><ellipse cx="412" cy="134" rx="21" ry="35" fill="#c3cbd3"/><path d="M396 118q12-22 30-6 8 24-6 40-20 4-24-34z" fill="#fffaf0"/></g>
-  </svg></div>
- </div></div>
- <style>
- .list{max-width:calc(1080px + 2*max(5vw,16px));margin:auto;padding:clamp(32px,5vw,64px) max(5vw,16px)}
- .list h2{font:700 32px/1.1 Kalam,cursive;margin:0 0 12px}
- ol.toc{list-style:none;margin:0;padding:0}
- .toc a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none}
- .toc a:hover span{text-decoration:underline;text-underline-offset:4px}
- .toc b{font:700 22px/1 Kalam,cursive}.toc i{font-style:normal;font-size:15px}
- .tushar b,.tushar i,.tushar .by{color:var(--blue)}.neha b,.neha i,.neha .by{color:var(--red)}
- .toc [aria-current] span{font-weight:600}
- </style>
- <div class="list"><h2>Chapters</h2><ol class="toc" id="toc">
-<li><a href="#chapter-1" class="tushar"><b>1</b><span>The bell rang at eleven thirty on a Sunday morning, and I lay there…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-2" class="tushar"><b>2</b><span>I put the cake on the dining table, in front of one of the chairs I…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-3" class="tushar"><b>3</b><span>There were several good answers to that question.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-4" class="tushar"><b>4</b><span>Let me tell you what I was doing exactly one week earlier, at 1:30 on a…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-5" class="tushar"><b>5</b><span>By three o’clock I had nine guests and no cake, and I’d begun to see my…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-6" class="tushar"><b>6</b><span>I’m not a surgeon, but I know what one feels like.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-7" class="tushar"><b>7</b><span>At 8:14 the bell rang, and I said, “I’ll get it!” to Dev, who hadn’t…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-8" class="neha"><b>8</b><span>If only I could have told Ma, I wouldn’t have been sitting on that bench.</span><i>Neha</i></a></li>
-<li><a href="#chapter-9" class="tushar"><b>9</b><span>“Sorry,” she said. “I’m so late.”</span><i>Tushar</i></a></li>
-<li><a href="#chapter-10" class="tushar"><b>10</b><span>She thanked them one at a time.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-11" class="tushar"><b>11</b><span>Didi was the first to find out.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-12" class="tushar"><b>12</b><span>Through all of this, the parcels didn’t move.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-13" class="tushar"><b>13</b><span>She was right. It was very ugly, and I loved it.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-14" class="neha"><b>14</b><span>I’d like to make a list of what that boy did for me.</span><i>Neha</i></a></li>
-<li><a href="#chapter-15" class="tushar"><b>15</b><span>The chai place is not on my way home.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-16" class="tushar"><b>16</b><span>“Wife, girlfriend or hospital?” said the florist.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-17" class="neha"><b>17</b><span>I didn’t have a vase. I put the sunflowers in Chiku’s mug, so it looked…</span><i>Neha</i></a></li>
-<li><a href="#chapter-18" class="tushar"><b>18</b><span>It took the four of us six weeks to agree on the dates.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-19" class="tushar"><b>19</b><span>I got the window.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-20" class="neha"><b>20</b><span>I went anyway.</span><i>Neha</i></a></li>
-<li><a href="#chapter-21" class="tushar"><b>21</b><span>The bell rang at eleven thirty on a Sunday morning, and I lay there…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-22" class="neha"><b>22</b><span>I rang Ma from his sofa. I had my feet up on it, exactly the way I used…</span><i>Neha</i></a></li>
-<li><a href="#chapter-23" class="tushar"><b>23</b><span>It was ten past eleven when I looked at my watch.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-24" class="tushar"><b>24</b><span>Nothing changed, and then I’d look round and everything was two inches…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-25" class="neha"><b>25</b><span>The first salary came on a Sunday.</span><i>Neha</i></a></li>
-<li><a href="#chapter-26" class="tushar"><b>26</b><span>On the ninth of March I turned twenty-six, and a man came to the office…</span><i>Tushar</i></a></li>
-<li><a href="#chapter-27" class="tushar"><b>27</b><span>The bell rang at twenty past seven the next evening.</span><i>Tushar</i></a></li>
-<li><a href="#chapter-28" class="neha"><b>28</b><span>I told her on a Sunday, on a video call, so that she could see my face.</span><i>Neha</i></a></li>
-<li><a href="#chapter-29" class="tushar"><b>29</b><span>On a Friday in October, at four minutes past eleven at night, the bell…</span><i>Tushar</i></a></li>
- </ol></div>
-</section>
-<style>
-article{max-width:calc(34em + 40px);margin:auto;padding:clamp(28px,6vw,72px) 20px 24px;font-size:var(--size);line-height:1.68;overflow-wrap:break-word}
-article header{margin-bottom:1.8em}article h2{font:700 clamp(38px,7vw,56px)/1.05 Kalam,cursive;margin:0}
-article header p{margin:0;font-size:16px}.min{color:var(--soft)}.by{font-weight:600}
-article p{margin:0 0 1em;hanging-punctuation:first}article li{margin:.25em 0}
-article hr{border:0;height:10px;margin:2.2em auto;width:64px;background:radial-gradient(circle 5px,var(--red) 96%,#0000) 0/21.33px 10px}
-article h3{font:700 24px/1.2 Kalam,cursive;color:var(--red);margin:1.8em 0 .6em}
-.note{padding:18px 20px;background:light-dark(#fff0b0,#3a2349);border-radius:8px}
-nav.ends{max-width:calc(34em + 40px);margin:auto;padding:16px 20px 72px;display:flex;gap:12px;justify-content:space-between;font-size:17px}
-nav.ends a{min-height:52px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;border:2px solid var(--line);text-decoration:none}
-nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#2c1639;font-weight:600;margin-left:auto}
-</style>
-<article id="chapter-1" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 1</h2><p class="min">10 min read</p></header>
+<header class="bar"><select id="chapter" aria-label="Chapter"></select><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button><button id="theme">Dark</button></header>
+<main id="book"><div class="leaf"><div class="flow" id="flow"></div></div></main>
+<footer><button id="prev">Previous</button><span id="where" aria-live="polite"></span><button id="next">Next</button></footer>
+<div id="store">
+<article><div class="title"><h1>Happy Birthday, Lad</h1></div></article>
+<article id="chapter-1" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 1</h2><p class="min">10 min read</p></header>
 <p>The bell rang at eleven thirty on a Sunday morning, and I lay there waiting for somebody to answer it.</p>
 <p>It took me a moment to remember that I lived alone.</p>
 <p>Nobody rang my bell on a Sunday. On other days there was Cook Didi, who rang at seven and came in already talking, but Sunday was her day off. In the nineteen days I’d lived in that flat, nobody else had ever come to the door. I checked my phone with one eye open, in case I’d ordered something and forgotten. I hadn’t.</p>
@@ -238,7 +148,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>I looked at the time. It was six minutes past eleven.</p>
 <p>In fifty-four minutes it was going to be Neha Verma’s birthday, and I was the only one who’d got the cake.</p>
 </article>
-<article id="chapter-2" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 2</h2><p class="min">7 min read</p></header>
+<article id="chapter-2" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 2</h2><p class="min">7 min read</p></header>
 <h3>11:09 pm</h3>
 <p>I put the cake on the dining table, in front of one of the chairs I didn’t use, and I called the guard.</p>
 <p>“Sunil bhaiya, a cake has come for Neha Verma.”</p>
@@ -332,7 +242,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>The microwave beeped. I didn’t move.</p>
 <p><em>Weird question</em>, said the phone. <em>Did you by any chance receive a cake?</em></p>
 </article>
-<article id="chapter-3" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 3</h2><p class="min">7 min read</p></header>
+<article id="chapter-3" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 3</h2><p class="min">7 min read</p></header>
 <p>There were several good answers to that question.</p>
 <p>I typed one. <em>Hi Neha! Yes, a cake came. I’m really sorry, I ate some of it.</em></p>
 <p>I looked at <em>some</em>. I deleted it and typed <em>half</em>. I looked at <em>half</em> and deleted everything.</p>
@@ -424,7 +334,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>The dots went away. They came back. Outside the door, the hand dryer started up by itself, for nobody.</p>
 <p><em>Everything</em>, she wrote.</p>
 </article>
-<article id="chapter-4" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 4</h2><p class="min">6 min read</p></header>
+<article id="chapter-4" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 4</h2><p class="min">6 min read</p></header>
 <p>Let me tell you what I was doing exactly one week earlier, at 1:30 on a Friday.</p>
 <p>I was standing behind a pillar.</p>
 <p>It was a good pillar. It was near the pantry, wide enough for one person, and from behind it you could see who was at the coffee machine without them seeing you. That day it had been Mohit. I’d waited six minutes for him to leave. I’d read the fire safety notice from top to bottom, including the part in Hindi. When he finally went, I got my coffee and walked back to my desk with a paper in my hand, and I remember thinking that the day was going well.</p>
@@ -498,7 +408,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>At the far end of the room, the door of the glass cabin opened, and Prateek leaned out with his glasses on his forehead. He looked along the rows until he found me.</p>
 <p>“Interesting,” said Prateek. “What’s the address?”</p>
 </article>
-<article id="chapter-5" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 5</h2><p class="min">6 min read</p></header>
+<article id="chapter-5" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 5</h2><p class="min">6 min read</p></header>
 <p>By three o’clock I had nine guests and no cake, and I’d begun to see my flat the way the nine guests were going to see it.</p>
 <p>The sofa was brown. The curtains were a different brown. The dining table had come from the man who was moving to Canada, and I was starting to understand why he hadn’t taken it. The only light in the living room was the tube light, which made everyone look as if they’d come to identify a body.</p>
 <p>I made a timetable. I’m good at those.</p>
@@ -577,7 +487,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>I read it again. I looked at the old one, and I counted the letters on my fingers.</p>
 <p>There was a D missing.</p>
 </article>
-<article id="chapter-6" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 6</h2><p class="min">8 min read</p></header>
+<article id="chapter-6" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 6</h2><p class="min">8 min read</p></header>
 <p>I’m not a surgeon, but I know what one feels like.</p>
 <p>I had the two cakes on the dining table under the tube light. I had a butter knife, washed. On the old cake there were exactly three letters left in the second line, and the third one was a D, and it wasn’t doing anything for anybody there.</p>
 <p>I slid the knife in under it. It came up whole, on a little raft of cream. I held my breath and carried it eleven inches through the air, and I set it down between the D and the O, where there wasn’t really any room.</p>
@@ -649,7 +559,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>I’ve never been so disappointed to see a person in my life. And I could see that he’d seen it.</p>
 <p>“You’re on time,” I told him. I took the ice out of his hands. They were freezing. “Come in, yaar. Thank God. You’re the only one who’s on time.”</p>
 </article>
-<article id="chapter-7" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 7</h2><p class="min">10 min read</p></header>
+<article id="chapter-7" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 7</h2><p class="min">10 min read</p></header>
 <p>At 8:14 the bell rang, and I said, “I’ll get it!” to Dev, who hadn’t moved.</p>
 <p>It was Mohit and his flatmates. They were all the same width. They filled the doorway like a sofa being delivered. The flatmates had a crate of beer between them. Mohit had a whole tandoori chicken wrapped in foil, and he passed it to me with both hands, like a baby. “Protein,” he said.</p>
 <p>At 8:20 the bell rang and I got it. It was Ritika with a plant. “Don’t overwater it,” she said, and then she stepped inside and stopped. She looked at the lights, all the way along the wall and over the balcony door. “You did this?”</p>
@@ -737,7 +647,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>I had never seen her before. I knew her straight away.</p>
 <p>I froze.</p>
 </article>
-<article id="chapter-8" class="neha" hidden><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 8</h2><p class="min">7 min read</p></header>
+<article id="chapter-8" class="neha"><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 8</h2><p class="min">7 min read</p></header>
 <p>If only I could have told Ma, I wouldn’t have been sitting on that bench.</p>
 <p>It would have been one phone call. <em>Ma, I don’t live there any more.</em> I’d practised it so many times that I’d started doing her part as well. But I was good at her part, that was the trouble. I knew what she’d say, and what Papa would say from behind her, and how quickly the two of them would be on a train to bring me home.</p>
 <p>So I hadn’t told her. And now she wanted to watch me cut a cake, in my flat, with my friends. I didn’t have the flat. I’d told her about the friends so often that I could have picked them out of a crowd, and I didn’t have them either. A few things had happened in the last couple of months, and I’ll get to them, but not today. Today was my birthday. All you need to know is that my life wasn’t as rosy as my parents thought it was, and that I was the one who’d been painting it.</p>
@@ -785,7 +695,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>I knew those two feet. I’d stood there on my own birthday last year.</p>
 <p>I went and stood where the door wouldn’t hit me, and I waited for him to close it.</p>
 </article>
-<article id="chapter-9" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 9</h2><p class="min">9 min read</p></header>
+<article id="chapter-9" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 9</h2><p class="min">9 min read</p></header>
 <p>“Sorry,” she said. “I’m so late.”</p>
 <p>“Are you?” I said. “I hadn’t noticed.”</p>
 <p>Of the three versions I’d practised, this was none of them. I wasn’t by the balcony. Nobody was laughing. I was holding a steel glass and I had a bit of noodle on Goa.</p>
@@ -892,7 +802,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“Lalit’s had enough,” I said.</p>
 <p>She took the plate.</p>
 </article>
-<article id="chapter-10" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 10</h2><p class="min">6 min read</p></header>
+<article id="chapter-10" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 10</h2><p class="min">6 min read</p></header>
 <p>She thanked them one at a time.</p>
 <p>I’d thought she would say one big thank you to the room and sit down. That’s what I’d have done. But she started at the sofa and went round, and she asked each person their name, and then she used it.</p>
 <p>“Thank you, Ritika. You were a very good Shruti.”</p>
@@ -958,7 +868,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p><em>Goodnight Tushar</em>, wrote Neha. <em>Say goodnight to the lights</em></p>
 <p>I said it, too. I felt stupid, but there was nobody there.</p>
 </article>
-<article id="chapter-11" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 11</h2><p class="min">5 min read</p></header>
+<article id="chapter-11" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 11</h2><p class="min">5 min read</p></header>
 <p>Didi was the first to find out.</p>
 <p>She came in on Saturday morning, already talking, and stopped in the middle of a word. She was looking at the kitchen sink. I’d meant to do the washing-up before she came, but I’d slept till the bell.</p>
 <p>She counted the glasses. She did it out loud, touching each one with her finger.</p>
@@ -1026,7 +936,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“Farhan, I told you, I made it up.”</p>
 <p>“Sunday,” said Farhan. He was already standing up. He was already looking over the partitions. “Guys!” he shouted. “Who’s got a car?”</p>
 </article>
-<article id="chapter-12" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 12</h2><p class="min">5 min read</p></header>
+<article id="chapter-12" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 12</h2><p class="min">5 min read</p></header>
 <p>Through all of this, the parcels didn’t move.</p>
 <p>They sat on the table by the door, next to the helmet, the way they had from the start. I said good morning to them. I hadn’t opened them. I know what my record is with that girl’s property, but I’d like to say that for the parcels I was perfect.</p>
 <p>On the Saturday after the party I’d written to her.</p>
@@ -1082,7 +992,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>And then, just under it:</p>
 <p><em>Finally</em></p>
 </article>
-<article id="chapter-13" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 13</h2><p class="min">8 min read</p></header>
+<article id="chapter-13" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 13</h2><p class="min">8 min read</p></header>
 <p>She was right. It was very ugly, and I loved it.</p>
 <p>It was a tin roof with a stove under it, and six plastic stools, and a calendar of a god I didn’t recognise. The man poured the chai from so high up that you wanted to clap. Behind him there was a wall, and over the wall you could see the top two floors of Neha’s PG, with washing on every window.</p>
 <p>She was there before me. She had on a green sweater and her hair was tied up with a pen. When she saw the bag she stood up, and then she saw what was in it, and she sat down again.</p>
@@ -1165,7 +1075,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>A man walking his dog looked at me and crossed the road.</p>
 <p>I rode home at my normal speed. I noticed every single speed breaker. I waved at one.</p>
 </article>
-<article id="chapter-14" class="neha" hidden><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 14</h2><p class="min">6 min read</p></header>
+<article id="chapter-14" class="neha"><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 14</h2><p class="min">6 min read</p></header>
 <p>I’d like to make a list of what that boy did for me.</p>
 <p>He found out that I had no friends to cut a cake with, and he went and got ten. He didn’t have them lying around. He went out and got them, one by one, between lunch and eight o’clock. He hung up lights. He chopped onions. He stood at the side in a shirt with leaves on it and told my mother that the cake was delicious before anyone had eaten it. Then, for three weeks, he asked me if I’d like my parcels left with the guard.</p>
 <p>And he’d never once said, <em>I did this for you.</em> I’d had to get it out of him on a plastic stool.</p>
@@ -1235,7 +1145,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p><em>That’s strange</em>, wrote Tushar. <em>That’s exactly when I pass it</em></p>
 <p>I said goodnight. I put the phone on the chair and lay down. I didn’t switch off the lights.</p>
 </article>
-<article id="chapter-15" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 15</h2><p class="min">8 min read</p></header>
+<article id="chapter-15" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 15</h2><p class="min">8 min read</p></header>
 <p>The chai place is not on my way home.</p>
 <p>My office is four kilometres from my flat. It’s one straight road with two signals. If I leave at six, I’m on my sofa by quarter past. To get to the chai place, I have to ride up to my own gate, not go in, and carry on for six more kilometres, through a market and round a flyover they’ve been building since before I came. Then I have to do all of it again, backwards.</p>
 <p>On the first Monday, Sunil saw me coming and started to lift the barrier. I went past him. I saw him in my mirror, standing in the road with his arm up.</p>
@@ -1325,7 +1235,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>For two months, when I first came to this city, my days hadn’t ended. They’d only stopped. I’d get back, and I’d sit on the sofa, and at some point it would be dark.</p>
 <p>Now they had an ending. It had a tin roof. Whatever happened, however many sheets there were, I’d come out at six and turn the key and ride straight past my own house. I went ten kilometres in the wrong direction every evening, and it was the only part of the day when I felt that I was going home.</p>
 </article>
-<article id="chapter-16" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 16</h2><p class="min">8 min read</p></header>
+<article id="chapter-16" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 16</h2><p class="min">8 min read</p></header>
 <p>“Wife, girlfriend or hospital?” said the florist.</p>
 <p>He had a pencil behind his ear and he was already reaching for the ribbon.</p>
 <p>“None of them,” I said.</p>
@@ -1415,7 +1325,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“Two,” I said.</p>
 <p>He nodded, and went away, and put in extra ginger.</p>
 </article>
-<article id="chapter-17" class="neha" hidden><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 17</h2><p class="min">3 min read</p></header>
+<article id="chapter-17" class="neha"><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 17</h2><p class="min">3 min read</p></header>
 <p>I didn’t have a vase. I put the sunflowers in Chiku’s mug, so it looked as if they were growing out of his head. They were much too big for it. I had to lean them against the wall.</p>
 <p>I switched off the tube light and lay on the bed under my one string of lights, and I went through Monday. I knew what they’d ask. I knew what I’d say. I’d already worked out the rent in Bangalore, and how I’d tell Ma. I’d say, <em>I’m switching jobs, Ma.</em> I wouldn’t even have to feel bad about it. It would be nearly true.</p>
 <p>I’d thought of everything. I’m like that. When they’d called in the morning I’d sat down straight away and made two columns. In one I’d put the salary, and the team, and <em>no more interviews</em>, and I’d underlined that. In the other one I’d put Bhatia aunty, and winter, and the rajma.</p>
@@ -1440,7 +1350,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>Under <em>rajma</em> I wrote a <em>T</em>, quite small. I looked at it for a long time.</p>
 <p>Then I drew a circle round it.</p>
 </article>
-<article id="chapter-18" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 18</h2><p class="min">4 min read</p></header>
+<article id="chapter-18" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 18</h2><p class="min">4 min read</p></header>
 <p>It took the four of us six weeks to agree on the dates.</p>
 <p>The group had been going since November, ever since Neha made me write <em>Hi</em>. All through December they fought about trains and flights and whose boss was the worst, and every evening I read it out to her at the chai place. She took sides. It was Neha who said that the last week of January would be cheapest. I passed it on as if I’d thought of it.</p>
 <p>This time nobody said <em>next month pakka</em>. One night in January Aman just sent four plane tickets.</p>
@@ -1495,7 +1405,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>She went in. She didn’t turn round at the door.</p>
 <p>I rode home. I’ve told you that it’s six kilometres, with the flyover. I don’t remember any of it. Sunil lifted the barrier for me, and I went in, and he called after me to ask if everything was all right, because it was the first time in two months that I’d looked at him.</p>
 </article>
-<article id="chapter-19" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 19</h2><p class="min">5 min read</p></header>
+<article id="chapter-19" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 19</h2><p class="min">5 min read</p></header>
 <p>I got the window.</p>
 <p>I’d like to tell you that I loved it. I think I would have. The ground tipped over, and Gurgaon went small, and then it went flat, and I put my forehead on the plastic and looked for a tin roof. You can’t see anything from up there. It all looks as if nobody lives in it.</p>
 <hr>
@@ -1554,7 +1464,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p><em>It isn’t on my way home. It never was.</em></p>
 <p>I said it to the fan a few times. It clicked.</p>
 </article>
-<article id="chapter-20" class="neha" hidden><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 20</h2><p class="min">9 min read</p></header>
+<article id="chapter-20" class="neha"><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 20</h2><p class="min">9 min read</p></header>
 <p>I went anyway.</p>
 <p>I know how that sounds. On Saturday I’d told myself that I’d use the evening to pack. I got the suitcase out from under the bed, and I put three things in it. Then it was 6:20, and I had my shoes on.</p>
 <p>The dog looked behind me, to see who else was coming.</p>
@@ -1642,7 +1552,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>It was eleven thirty. He’d still be in bed.</p>
 <p>I rang the bell.</p>
 </article>
-<article id="chapter-21" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 21</h2><p class="min">4 min read</p></header>
+<article id="chapter-21" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 21</h2><p class="min">4 min read</p></header>
 <p>The bell rang at eleven thirty on a Sunday morning, and I lay there waiting for somebody to answer it.</p>
 <p>It took me a moment to remember that I lived alone.</p>
 <p>Nobody rings my bell on a Sunday. It’s Didi’s day off. Farhan rings first, on the phone, and then he rings again to say that he’s downstairs. I’d got in at one in the morning, with sand in my ears, and I hadn’t ordered anything. I checked my phone, with one eye open. I hadn’t.</p>
@@ -1696,7 +1606,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“Sorry, aunty,” we said.</p>
 <p>“I didn’t say to stop,” said aunty, and she shut the door.</p>
 </article>
-<article id="chapter-22" class="neha" hidden><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 22</h2><p class="min">10 min read</p></header>
+<article id="chapter-22" class="neha"><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 22</h2><p class="min">10 min read</p></header>
 <p>I rang Ma from his sofa. I had my feet up on it, exactly the way I used to.</p>
 <p>“Ma, I’m not going to Bangalore.”</p>
 <p>There was a silence. I heard a pan being put down.</p>
@@ -1810,7 +1720,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“One,” I’d said.</p>
 <p>He’d looked at my face to make sure. Then he’d brought out a plate of biscuits that nobody had ordered, and given the first one to the dog.</p>
 </article>
-<article id="chapter-23" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 23</h2><p class="min">5 min read</p></header>
+<article id="chapter-23" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 23</h2><p class="min">5 min read</p></header>
 <p class="note">The day itself is still being written. The story picks up that night.</p>
 <p>It was ten past eleven when I looked at my watch.</p>
 <p>“Neha!” I said. “The gate!”</p>
@@ -1873,7 +1783,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>Then I heard the fridge. Somebody took something out of it, and gave it a small knock, low down on the left.</p>
 <p>It closed with a click.</p>
 </article>
-<article id="chapter-24" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 24</h2><p class="min">6 min read</p></header>
+<article id="chapter-24" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 24</h2><p class="min">6 min read</p></header>
 <p>Nothing changed, and then I’d look round and everything was two inches to the left.</p>
 <p>We still went to the chai place. At 6:30 I’d be outside her office with the blue helmet, and she’d get on and tell me about her day into my back. The chai man had worked it out before we’d even sat down, on the Monday. He didn’t say anything. He only looked at our two stools, and moved one of them closer to the other with his foot.</p>
 <p>But now there was an after. We’d finish our chai, and she’d say, “What’s Didi made?” And we’d ride back to mine, and eat whatever it was, and at twenty to eleven I’d take her home to the PG. On Saturdays I didn’t take her. We never discussed that. She just stopped looking at the clock on Saturdays.</p>
@@ -1920,7 +1830,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>She’s careful about words. She’ll get off a bus to look at a spelling mistake.</p>
 <p>She’d never once written <em>home</em>.</p>
 </article>
-<article id="chapter-25" class="neha" hidden><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 25</h2><p class="min">3 min read</p></header>
+<article id="chapter-25" class="neha"><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 25</h2><p class="min">3 min read</p></header>
 <p>The first salary came on a Sunday.</p>
 <p>It was the first of March. I woke up at six, and I checked my phone with one eye open, and there it was, a small grey message from the bank. It was only for nineteen days. I read it lying down, and then I sat up and read it again.</p>
 <p>I’d had salaries before. I’d had two years of them, and I couldn’t have told you what I was doing when any of them came. But I’d been living on that deposit since September. I knew what everything cost. I knew that a chai was fifteen rupees, and that if you walked to the second Metro gate you saved ten. I’d had two hundred and eleven rupees in my account the week I joined. And now it had a comma in it.</p>
@@ -1943,7 +1853,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>It had a small <em>Edit</em> next to it. I could have changed the name. It was his birthday present, and it was his flat.</p>
 <p>I looked at it for a bit. Then I selected <em>Home</em>, and I paid.</p>
 </article>
-<article id="chapter-26" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 26</h2><p class="min">3 min read</p></header>
+<article id="chapter-26" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 26</h2><p class="min">3 min read</p></header>
 <p>On the ninth of March I turned twenty-six, and a man came to the office and asked for me by name.</p>
 <p>It was four in the afternoon. I was moving some numbers. I heard the door, and then I heard somebody say, “Tushar Saxena?” And I looked behind me.</p>
 <p>He was standing by the printer, in an orange T-shirt, with his helmet still on. He had a square white box on his palm.</p>
@@ -1980,7 +1890,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“That wasn’t the present.” She took a cube of ice out of my glass and put it in her own. “How many cherries did you leave me?”</p>
 <p>“Three,” I said. “I counted.”</p>
 </article>
-<article id="chapter-27" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 27</h2><p class="min">4 min read</p></header>
+<article id="chapter-27" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 27</h2><p class="min">4 min read</p></header>
 <p>The bell rang at twenty past seven the next evening.</p>
 <p>I was on my own. The flat was still getting over it. There was a paper plate on top of the curtain rail, and nobody has ever been able to explain that to me. I’d washed eighteen of the twelve glasses. I know how that sounds, but Bhatia aunty had lent me some.</p>
 <p>When I opened the door there was nobody there. The lift was already on its way down.</p>
@@ -2041,7 +1951,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“Then I have to ring Ma,” she said. “I have to tell her something first. I have to tell her all of it.”</p>
 <p>The water boiled over. Neither of us did anything about it.</p>
 </article>
-<article id="chapter-28" class="neha" hidden><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 28</h2><p class="min">6 min read</p></header>
+<article id="chapter-28" class="neha"><header><p class="by">Neha</p><h2 tabindex="-1">Chapter 28</h2><p class="min">6 min read</p></header>
 <p>I told her on a Sunday, on a video call, so that she could see my face.</p>
 <p>I’d written it down. I’d got it on the back of an envelope, in points. I was sitting on my bed in the PG with my knees up, and my hands were so cold that I had to hold the phone between them.</p>
 <p>“Ma,” I said. “I have to tell you something, and I want you to let me finish.”</p>
@@ -2100,7 +2010,7 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>“One or two?” he shouted.</p>
 <p>I held up one finger.</p>
 </article>
-<article id="chapter-29" class="tushar" hidden><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 29</h2><p class="min">3 min read</p></header>
+<article id="chapter-29" class="tushar"><header><p class="by">Tushar</p><h2 tabindex="-1">Chapter 29</h2><p class="min">3 min read</p></header>
 <p>On a Friday in October, at four minutes past eleven at night, the bell played half a bhajan.</p>
 <p>I was on the sofa, with my feet on the landlord’s table. I wasn’t scrolling through anything. I’d been listening for the lift.</p>
 <p>“Coming,” I said, quite softly, because somebody was asleep.</p>
@@ -2146,57 +2056,39 @@ nav.ends #next{background:light-dark(#ffce2e,#ffd35c);border-color:#0000;color:#
 <p>I knew exactly when I’d get mine. It was only nine more minutes.</p>
 <p>I could wait.</p>
 </article>
-<nav class="ends" id="ends" aria-label="Chapters" hidden><a id="prev" href="#">Previous</a><a id="next" href="#">Next chapter</a></nav>
-</main>
-<style>
-dialog{margin:0 auto 0 0;height:100%;max-height:none;width:min(460px,100%);max-width:none;border:0;padding:0 18px 40px;background:var(--page);color:var(--ink)}
-dialog::backdrop{background:#14091bb0}
-dialog .top{position:sticky;top:0;background:var(--page);display:flex;justify-content:space-between;align-items:center;padding:12px 0}
-dialog h2{font:700 28px/1 Kalam,cursive;margin:0}dialog button,dialog .cov{min-height:44px;padding:0 10px}dialog .cov{display:flex;align-items:center;padding:0 4px}
-</style>
-<dialog id="dlg" aria-labelledby="dt"><div class="top"><h2 id="dt">Contents</h2><button id="close">Close</button></div><a class="cov" href="#cover">Cover</a><ol class="toc" id="toc2"></ol></dialog>
+</div>
 <script>
 {
-const $=i=>document.getElementById(i),R=document.documentElement,arts=[...document.querySelectorAll('article')],N=arts.length,
-get=k=>{try{return localStorage.getItem('lad-'+k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem('lad-'+k,v)}catch{}};
-// cake
-{const c=[256,212],P=(r,a)=>[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)];let s='',p='',q='';
- for(let i=0;i<34;i++){const a=i/34*2*Math.PI,[x,y]=P(153,a);s+=`<g transform="translate(${x} ${y}) rotate(${a*57.3+90})"><path d="M-15 8Q-16-14 0-16 16-14 15 8 0 16-15 8z" fill="#fff" stroke="#e3d6bd" stroke-width="1.5"/><path d="M-6 6Q-7-6 0-10M6 6Q7-6 0-10" fill="none" stroke="#e3d6bd" stroke-width="1.5"/></g>`}
- for(const d of [104,134,240,272]){const [x,y]=P(104,d/57.3);p+=`<g transform="translate(${x} ${y}) rotate(${d})"><path d="M-21 13L-13-15Q0-21 13-15L21 13Q0 22-21 13z" fill="#ffc928"/><path d="M-13-15Q0-21 13-15L15-8Q0-14-15-8z" fill="#ffe27a"/><path d="M-6-12-9 14M6-12 9 14" stroke="#e8a400" stroke-width="1.6"/></g>`}
- for(const d of [119,225,256]){const [x,y]=P(108,d/57.3);q+=`<circle cx="${x+2}" cy="${y+3}" r="14" fill="#e8d9c0"/><circle cx="${x}" cy="${y}" r="14" fill="#c01328"/><path d="M${x-8} ${y-3}q3-7 9-6" fill="none" stroke="#ff9aa2" stroke-width="3" stroke-linecap="round"/>`}
- $('shells').innerHTML=s;$('pine').innerHTML=p;$('cherries').innerHTML=q}
-// fairy lights: one bulb for each chapter
-const wire=document.querySelector('.wire'),bz=(t,a,b,c)=>(1-t)**2*a+2*t*(1-t)*b+t*t*c;
-for(let i=0;i<N;i++){const s=document.createElement('s'),x=(i+.5)/N*4,k=Math.floor(x),t=x-k;s.style.setProperty('--y',[bz(t,2,18,4),bz(t,4,-10,4),bz(t,4,18,4),bz(t,4,-10,2)][k]+'px');wire.append(s)}
-const bulbs=[...wire.querySelectorAll('s')];
-$('toc2').innerHTML=$('toc').innerHTML;
-// theme
-const dark=()=>R.dataset.theme?R.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches,label=()=>$('theme').textContent=dark()?'Light mode':'Dark mode';
-if(get('theme'))R.dataset.theme=get('theme');label();
-$('theme').onclick=()=>{R.dataset.theme=dark()?'light':'dark';set('theme',R.dataset.theme);label()};
-new MutationObserver(label).observe(R,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',label);
-// text size keeps your place
-let cur=0,size=+get('size')||19,busy=false;
-const ratio=()=>scrollY/Math.max(1,R.scrollHeight-innerHeight),to=r=>scrollTo(0,r*(R.scrollHeight-innerHeight));
-const resize=d=>{const r=ratio();size=Math.min(28,Math.max(15,size+d));R.style.setProperty('--size',size+'px');set('size',size);$('smaller').disabled=size<=15;$('larger').disabled=size>=28;if(d&&cur)to(r)};
-resize(0);$('smaller').onclick=()=>resize(-1);$('larger').onclick=()=>resize(1);
-const start=()=>{const n=+get('chapter');if(n>=1&&n<=N){$('start').href='#chapter-'+n;$('start').textContent=n>1||+get('pos')>.02?'Continue chapter '+n:'Start reading'}};
-function show(first){const m=/^#chapter-(\d+)$/.exec(location.hash),n=m&&m[1]>=1&&m[1]<=N?+m[1]:0,back=n&&n==+get('chapter')?+get('pos')||0:0;busy=true;cur=n;
- $('cover').hidden=!!n;arts.forEach((a,i)=>a.hidden=i+1!=n);$('ends').hidden=!n;document.body.classList.toggle('home',!n);
- for(const i of ['smaller','larger'])$(i).hidden=!n;
- bulbs.forEach((b,i)=>b.className=!n||i<n?'lit':'');
- document.title=n?`Chapter ${n} | Happy Birthday, Lad`:'Happy Birthday, Lad';
- document.querySelectorAll('.toc a').forEach(a=>a.getAttribute('href')=='#chapter-'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(n){$('prev').href=n>1?'#chapter-'+(n-1):'#cover';$('prev').textContent=n>1?'Previous':'Cover';$('next').href=n<N?'#chapter-'+(n+1):'#cover';$('next').textContent=n<N?'Next chapter':'Back to the cover';set('chapter',n);set('pos',back)}else start();
- if($('dlg').open)$('dlg').close();
- requestAnimationFrame(()=>{to(back);if(n&&!first)arts[n-1].querySelector('h2').focus({preventScroll:true});setTimeout(()=>busy=false,80)})}
-let tick;addEventListener('scroll',()=>{if(!cur||busy)return;clearTimeout(tick);const c=cur;tick=setTimeout(()=>{if(c==cur)set('pos',ratio().toFixed(4))},150)},{passive:true});
-history.scrollRestoration='manual';addEventListener('hashchange',()=>show());
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')==location.hash){e.preventDefault();$('dlg').close()}});
-$('contents-btn').onclick=()=>{$('dlg').showModal();$('toc2').querySelector('[aria-current]')?.scrollIntoView({block:'center'})};$('close').onclick=()=>$('dlg').close();
-$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
-addEventListener('keydown',e=>{if($('dlg').open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key=='ArrowRight')location.hash=cur?$('next').hash:$('start').hash;if(e.key=='ArrowLeft'&&cur)location.hash=$('prev').hash});
-show(true);document.fonts?.ready.then(()=>{if(cur&&+get('pos'))to(+get('pos'))});
+const $=i=>document.getElementById(i),R=document.documentElement,flow=$('flow'),book=$('book'),leaf=flow.parentNode,arts=[...$('store').children],N=arts.length,
+get=k=>{try{return localStorage.getItem('lad2-'+k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem('lad2-'+k,v)}catch{}},still=matchMedia('(prefers-reduced-motion:reduce)'),GAP=56;
+arts.forEach(a=>a.hidden=false);
+$('chapter').innerHTML=arts.map((a,i)=>`<option value="${i}">${i?'Chapter '+i:'Title page'}</option>`).join('');
+let ch=0,pg=0,pages=1,step=1,size=+get('size')||19,old=null;
+function measure(){const w=flow.clientWidth;step=w+GAP;flow.style.columnWidth=w+'px';flow.style.columnGap=GAP+'px';flow.style.transform='none';pages=Math.max(1,Math.round((flow.scrollWidth+GAP)/step))}
+function place(){flow.style.transform=`translateX(${-pg*step}px)`;$('chapter').value=ch;$('where').textContent=ch?`Page ${pg+1} of ${pages}`:'';$('prev').disabled=!ch&&!pg;$('next').disabled=ch==N-1&&pg==pages-1;set('ch',ch);set('at',((pg+.01)/pages).toFixed(4))}
+function load(c,at){ch=c;flow.replaceChildren(arts[c]);measure();pg=at<0?pages-1:Math.min(pages-1,Math.floor(at*pages));place()}
+// the old page turns over on its left edge
+function turn(dir,change){old?.finish();let c;
+ if(!still.matches){c=leaf.cloneNode(true);c.querySelector('#flow').removeAttribute('id');c.setAttribute('aria-hidden','true');c.classList.add('turn')}
+ change();if(!c)return;
+ if(dir<0){const n=leaf.cloneNode(true);n.querySelector('#flow').removeAttribute('id');n.setAttribute('aria-hidden','true');n.classList.add('turn');c.classList.remove('turn');c.style.zIndex=1;book.append(c,n);go(n,[-90,0],[c,n])}else{book.append(c);go(c,[0,-90],[c])}}
+function go(el,[a,b],rm){const an=el.animate([{transform:`rotateY(${a}deg)`},{transform:`rotateY(${b}deg)`}],{duration:380,easing:'ease-in-out',fill:'both'});old=an;an.onfinish=()=>{rm.forEach(x=>x.remove());if(old==an)old=null}}
+const next=()=>{if(pg<pages-1)turn(1,()=>{pg++;place()});else if(ch<N-1)turn(1,()=>load(ch+1,0))},
+prev=()=>{if(pg)turn(-1,()=>{pg--;place()});else if(ch)turn(-1,()=>load(ch-1,-1))};
+$('next').onclick=next;$('prev').onclick=prev;$('chapter').onchange=e=>{const c=+e.target.value;turn(c<ch?-1:1,()=>load(c,0));e.target.blur()};
+let x0=null,y0=0;
+book.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});book.addEventListener('pointercancel',()=>x0=null);
+book.addEventListener('pointerup',e=>{if(x0==null||e.button)return;const d=e.clientX-x0,v=Math.abs(e.clientY-y0);x0=null;if(String(getSelection()))return;
+ if(Math.abs(d)>40&&Math.abs(d)>v)return d<0?next():prev();if(Math.abs(d)<8&&v<8){const b=book.getBoundingClientRect(),p=(e.clientX-b.left)/b.width;if(p>.6)next();else if(p<.4)prev()}});
+addEventListener('keydown',e=>{if(e.target.tagName=='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight'||e.key=='PageDown')next();else if(e.key=='ArrowLeft'||e.key=='PageUp')prev();else if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();e.shiftKey?prev():next()}});
+const again=()=>{const at=(pg+.01)/pages;measure();pg=Math.min(pages-1,Math.floor(at*pages));place()};
+const resize=d=>{size=Math.min(28,Math.max(15,size+d));R.style.setProperty('--size',size+'px');set('size',size);$('smaller').disabled=size<=15;$('larger').disabled=size>=28;if(d)again()};
+$('smaller').onclick=()=>resize(-1);$('larger').onclick=()=>resize(1);
+const mq=matchMedia('(prefers-color-scheme:dark)'),dark=()=>R.dataset.theme?R.dataset.theme=='dark':mq.matches,label=()=>$('theme').textContent=dark()?'Light':'Dark';
+if(get('theme'))R.dataset.theme=get('theme');label();$('theme').onclick=()=>{R.dataset.theme=dark()?'light':'dark';set('theme',R.dataset.theme)};
+new MutationObserver(label).observe(R,{attributes:true,attributeFilter:['data-theme']});mq.addEventListener('change',label);
+resize(0);load(Math.min(N-1,+get('ch')||0),+get('at')||0);
+let w=0,h=0;const ro=new ResizeObserver(()=>{if(book.clientWidth!=w||book.clientHeight!=h){const f=w;w=book.clientWidth;h=book.clientHeight;if(f)again()}});ro.observe(book);
 }
 </script>
 </body>
